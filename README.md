@@ -9,6 +9,7 @@ The distance from the robot arm’s base housing to the 3D printer body is calle
 ## 1. The removal cycle
 
 <img src="assets/cad_assembly_reference.jpg" alt="SolidWorks reference view of the scraper arm beside the 3D printer" width="480">
+[Watch the removal demonstration](assets/Removal-demo.mp4)
 
 The arm approaches from the low-X side, touches down before the part, and inserts the scraper under its edge. It then lifts, lowers to a push pose, and pushes the released part past the +X bed edge before retracting. The model assumes the part releases and follows the push; it checks the arm and tool motion through that cycle.
 
