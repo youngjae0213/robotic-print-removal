@@ -6,23 +6,6 @@ The distance from the robot arm’s base housing to the 3D printer body is calle
 
 **Key result:** At the same −14.54° entry pitch, the 200/200 mm links pass **4 of 9** test locations at 1 in J1 spacing and **0 of 9** at 5 in. At 5 in, changing to 250/250 mm links restores coverage to **6 of 9**. Link pairs are in **J2–J3 / J3–J4** order. A location passes when the full simulated cycle passes the modeled checks.
 
-## Quick start: run the MATLAB model
-
-1. On this GitHub page, choose **Code → Download ZIP**, then extract the whole repository. Or run `git clone https://github.com/youngjae0213/robotic-print-removal.git` in a terminal.
-2. In MATLAB, set **Current Folder** to the extracted folder containing `README.md`, `matlab/`, and `assets/`.
-3. Paste these lines into the MATLAB **Command Window**:
-
-```matlab
-addpath('matlab');                                  % Make the project functions available
-c = g03_config();                                  % Load the 1 in, 200/200 mm baseline
-out = fullfile(pwd,'local-runs','baseline-1in');
-g03_run(true, out, c);                             % Run the model and open the plots
-```
-
-Expect **`stage: 4/9 sampled locations, center pass=1`**. Look in `local-runs/baseline-1in/` for the CSVs and `matlab_figures/` inside it for plots. Use `false` in place of `true` for CSVs only. No SolidWorks installation or CAD download is needed to run the MATLAB model.
-
-**Change a setting?** Load `c` again, change a field, and pass it to `g03_run`. Use `c = g03_config_layout(5)` for 5 in J1 spacing, `c.link = [0.250, 0.250]` for 250/250 mm links, or `c.pitchStages(1) = deg2rad(-17)` for a −17° entry pitch. Edit [`g03_config.m`](matlab/g03_config.m) to change the saved defaults. See the [run and parameter guide](docs/reproduce.md) for complete examples, sweep commands, and output files.
-
 ## 1. The removal cycle
 
 <img src="assets/cad_assembly_reference.jpg" alt="SolidWorks reference view of the scraper arm beside the 3D printer" width="480">
@@ -85,3 +68,20 @@ The minimum singular value measures how close a passing path gets to losing moti
 | Source and documentation | [MATLAB source](matlab) · [Python rendering scripts](scripts) · [CAD references](assets) · [Methodology](docs/methodology.md) · [Run and parameter guide](docs/reproduce.md) · [CSV field guide](docs/data-dictionary.md) |
 
 On GitHub, open a file and select **Download raw file** to download it individually. Use PNGs directly in slides or SVGs for vector editing. The presentation order is **mechanism → entry pitch → spacing comparison → coverage limit → design trade-off and next test**.
+
+## Quick start: run the MATLAB model
+
+1. On this GitHub page, choose **Code → Download ZIP**, then extract the whole repository. Or run `git clone https://github.com/youngjae0213/robotic-print-removal.git` in a terminal.
+2. In MATLAB, set **Current Folder** to the extracted folder containing `README.md`, `matlab/`, and `assets/`.
+3. Paste these lines into the MATLAB **Command Window**:
+
+```matlab
+addpath('matlab');                                  % Make the project functions available
+c = g03_config();                                  % Load the 1 in, 200/200 mm baseline
+out = fullfile(pwd,'local-runs','baseline-1in');
+g03_run(true, out, c);                             % Run the model and open the plots
+```
+
+Expect **`stage: 4/9 sampled locations, center pass=1`**. Look in `local-runs/baseline-1in/` for the CSVs and `matlab_figures/` inside it for plots. Use `false` in place of `true` for CSVs only. No SolidWorks installation or CAD download is needed to run the MATLAB model.
+
+**Change a setting?** Load `c` again, change a field, and pass it to `g03_run`. Use `c = g03_config_layout(5)` for 5 in J1 spacing, `c.link = [0.250, 0.250]` for 250/250 mm links, or `c.pitchStages(1) = deg2rad(-17)` for a −17° entry pitch. Edit [`g03_config.m`](matlab/g03_config.m) to change the saved defaults. See the [run and parameter guide](docs/reproduce.md) for complete examples, sweep commands, and output files.
