@@ -2,7 +2,7 @@
 
 The model uses four revolute joints: J1 for yaw and J2–J4 for pitch. Forward kinematics maps joint angles to the scraper tip position and pitch. Inverse kinematics finds the joint angles for the timed Cartesian targets. The model includes STEP-derived cross-sections for the cutting blade, holder, and forward shaft, plus lateral offsets between the pitching joints and tip. The Benchy footprint is represented by a 47.55 × 113.93 mm rectangle. See the [dimension register](../assets/model_dimensions.csv) and [CAD image notes](../assets/CAD_SOURCE.md).
 
-Model +Z points up. The bed lies parallel to XY at 107 mm; +X points toward the selected outlet. The XY origin is the J1 axis projection. The 1 in case has bed X limits of 238.49 and 504.49 mm; the 5 in case has limits of 340.09 and 606.09 mm. Both use Y limits of −103.90 and 152.10 mm. J1 spacing names the placement mate setting, not a coordinate of the bed. Grid IDs increase along +X within each row, then along +Y across rows.
+Model +Z points up. The bed lies parallel to XY at 107 mm; +X points toward the selected outlet. The XY origin is the J1 axis projection. The 1 in case has bed X limits of 238.49 and 504.49 mm; the 5 in case has limits of 340.09 and 606.09 mm. Both use Y limits of −103.90 and 152.10 mm. J1 spacing is the distance from the robot arm’s base housing to the 3D printer body. The 1 in and 5 in values are the SolidWorks placement settings along model X. For reference, the near bed edge is 238.49 mm or 340.09 mm from the J1 axis along +X, respectively. Grid IDs increase along +X within each row, then along +Y across rows.
 
 ## What a pass means
 

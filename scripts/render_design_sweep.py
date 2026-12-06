@@ -225,9 +225,9 @@ axs[0].set_ylabel("Model Y (mm)")
 handles=[Line2D([],[],marker=m,color="none",markeredgecolor=c,markerfacecolor="white",markeredgewidth=1.4) for c,m in ((TEAL,"o"),(RED,"D"))]
 handles += [Line2D([],[],ls=l,color=c,lw=1.5) for l,c in (("--",BLUE),("-",TEAL))]
 fig.legend(handles,["Pass","Fail","Center entry","Center push-off"],ncol=4,loc="lower center",bbox_to_anchor=(.52,.075),frameon=False,fontsize=8.5)
-head(fig,"How the feasible locations shift with the layout",
-     "At 5 in J1 spacing the printer is 101.6 mm farther along +X. Entry pitch is −14.54° in all cases.",
-     "SolidWorks crop for orientation only. Markers are from the model; the robot is on the low-X side.")
+head(fig,"How robot-to-printer distance affects coverage",
+     "J1 spacing is the distance from the robot arm’s base housing to the 3D printer body.",
+     "At 5 in, the printer is 101.6 mm farther along +X. All cases use the same −14.54° entry pitch.")
 save(fig,"04_cad_grid_layout_comparison")
 
 fig,ax=plt.subplots(figsize=(8.85,4.9))
@@ -260,6 +260,7 @@ n=len(data)
 cpass=int(data["pass"].sum())
 why=Counter(bit for i in data["first_failure_bits"] for bit in REASON if int(i)&bit)
 lines=["# Link and pitch sweep at 5 in J1 spacing", "",
+       "J1 spacing is the distance from the robot arm’s base housing to the 3D printer body.", "",
        f"{len(summary)} designs, {n} angle–link-pair–location runs, {cpass} passes and {n-cpass} first failures.", "",
        "| Case | Entry pitch (deg) | L23/L34 (mm) | Pass / 9 | Min scaled sigma (m) | Max torque / limit |",
        "|---|---:|---:|---:|---:|---:|"]

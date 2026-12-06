@@ -13,7 +13,7 @@
 | `animation_stage.csv` | Joint angles and time for the passing staged center cycle |
 | `comsol_motion_*.csv` | Prescribed tool displacement and pitch for separate contact analysis; no COMSOL validation is reported |
 
-The legacy field `mate_in` is the nominal **J1 spacing** in inches. `L23_mm` and `L34_mm` are J2–J3 and J3–J4 lengths. `pass` and `outlet_corridor_ok` use 1 for true and 0 for false. `wrist_reach_margin_mm` is a planar reach diagnostic across path samples; a negative value means a requested wrist target falls outside the two-link reach interval. The status still comes from the full set of cycle checks. `NaN` marks a passing-only metric that is unavailable on a failed path.
+The legacy field `mate_in` is **J1 spacing**, the distance from the robot arm’s base housing to the 3D printer body, in inches (SolidWorks setting). `L23_mm` and `L34_mm` are J2–J3 and J3–J4 lengths. `pass` and `outlet_corridor_ok` use 1 for true and 0 for false. `wrist_reach_margin_mm` is a planar reach diagnostic across path samples; a negative value means a requested wrist target falls outside the two-link reach interval. The status still comes from the full set of cycle checks. `NaN` marks a passing-only metric that is unavailable on a failed path.
 
 | First failed phase | Code |
 |---|---:|

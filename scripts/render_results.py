@@ -133,7 +133,7 @@ if (DATA / "entry_pitch_sweep.csv").exists():
     grid(ax)
     title(fig,"Passing locations vs. entry pitch",
           "1 in J1 spacing · 200/200 mm links · Lift and push-off settings held constant",
-          "Dots are simulated samples. Thin lines guide the eye.")
+          "J1 spacing is the distance from the robot arm’s base housing to the 3D printer body.")
     save(fig,"01_pass_count_vs_entry_pitch")
 
 # Independent, readable figures per physical quantity with a small panel per joint.

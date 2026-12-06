@@ -1,5 +1,7 @@
 # Link and pitch sweep at 5 in J1 spacing
 
+J1 spacing is the distance from the robot arm’s base housing to the 3D printer body.
+
 252 designs, 2268 angle–link-pair–location runs, 846 passes and 1422 first failures.
 
 | Case | Entry pitch (deg) | L23/L34 (mm) | Pass / 9 | Min scaled sigma (m) | Max torque / limit |

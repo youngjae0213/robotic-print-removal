@@ -2,9 +2,9 @@
 
 A four-joint robot uses a scraper to remove a printed part from a parked build plate and push it toward a collection outlet. This project uses a SolidWorks reference assembly and a MATLAB kinematic model to ask: **How do printer placement, scraper entry pitch, and arm link lengths affect the number of locations the robot can service?**
 
-**Key result:** At the same −14.54° entry pitch, the 200/200 mm links pass **4 of 9** test locations at 1 in J1 spacing and **0 of 9** at 5 in. At 5 in, changing to 250/250 mm links restores coverage to **6 of 9**.
+The distance from the robot arm’s base housing to the 3D printer body is called **J1 spacing** here. It is set in SolidWorks along model X. Changing it from **1 in to 5 in** moves the printer **101.6 mm** farther from the robot.
 
-**J1 spacing** is short for **J1-to-printer spacing**: the nominal SolidWorks distance-mate setting between the robot's Joint 1 base and the printer references. Changing it from 1 to 5 in moves the printer 101.6 mm along model +X. Link pairs are listed in **J2–J3 / J3–J4** order. A location passes when the full simulated cycle passes the modeled checks.
+**Key result:** At the same −14.54° entry pitch, the 200/200 mm links pass **4 of 9** test locations at 1 in J1 spacing and **0 of 9** at 5 in. At 5 in, changing to 250/250 mm links restores coverage to **6 of 9**. Link pairs are in **J2–J3 / J3–J4** order. A location passes when the full simulated cycle passes the modeled checks.
 
 ## 1. The removal cycle
 
@@ -41,7 +41,7 @@ The full sweep tested **7 entry pitches × 6 upper-arm lengths × 6 forearm leng
 ## 5. Compare designs that all reach 6/9
 
 | Links (mm) | Entry pitch | Minimum scaled singular value | Peak contact torque / joint limit | Why compare it? |
-|---|---:|---:|---:|---|
+|---|---:|---:|---|
 | **250 / 250** | −14.54° | 0.0448 m | 55.1% | Symmetric pair, tied for the shortest total length that reaches 6/9 |
 | 300 / 200 | −14.54° | 0.0434 m | 45.4% | Lower contact torque at the same entry pitch and total length |
 | 325 / 325 | −25.00° | 0.0905 m | 70.4% | Highest minimum singular value in the sweep |
