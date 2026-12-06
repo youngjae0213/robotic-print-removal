@@ -16,7 +16,7 @@ The distance from the robot arm’s base housing to the 3D printer body is calle
 </a>
 <br>
 <em>Click the animation to view the full-resolution video.</em>
-
+<br>
 The arm approaches from the low-X side, touches down before the part, and inserts the scraper under its edge. It then lifts, lowers to a push pose, and pushes the released part past the +X bed edge before retracting. The model assumes the part releases and follows the push; it checks the arm and tool motion through that cycle.
 
 ## 2. Choose an entry pitch at 1 in J1 spacing
