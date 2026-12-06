@@ -1,0 +1,9 @@
+GNU Octave 9.4.0
+Preliminary zero-offset FK checks: 336 Blender poses (max XYZ error 8.45e-09 m)
+CAD-offset FK/IK: 2.22e-16 | Jacobian finite difference: 8.43e-11 | wrench power: 8.88e-16
+CAD blade/holder/shaft contact PASS; flat baseline rejects penetration.
+Center push-off PASS, 5 ms samples: 1885, outlet part 14.46 mm, blade edge 7.80 mm.
+Grid: flat fixed 0/9; staged 4/9
+Geometry-safe constant pitch -14.536 deg: 4/9
+Stage center min scaled sigma 0.04156; peak absolute contact torques (N m): 1.579 3.774 4.019 0.957
+Stage center end time 9.420 s; lift 40.548 mm

@@ -1,0 +1,15 @@
+quantity,value_mm,basis,assumption_or_check
+base_XY,"0;0",MATLAB reference,J1 yaw axis is origin in XY
+parked_bed_Z,107,CAD measured by user,relative to base bottom
+shoulder_above_bed,137,CAD value supplied by user,shoulderZ is 244 mm from base bottom
+upper_and_forearm,"200;200",STEP pitch axis spacing,in-plane projection
+bed_X,"238.49;504.49",prior measurements shifted -101.6 mm,1 in Mate and same bed slide position
+bed_Y,"-103.90;152.10",user CAD measurements,check assembled STEP
+lateral_stations,"0;50;92;106",mating face spacing plus tool local 14 mm,assumes corresponding STEP mating faces seated; verify sign or distance in assembly
+wrist_axis_to_low_tip_in_plane,"140;0.5",05_Scraper_J4_v2 STEP,forward and up at zero pitch
+blade_width_depth,"60;30",05_Scraper_J4_v2 STEP,front thickness 1 and heel thickness 2.875 mm
+blade_profile,"-30:-1.875;0:0;0:1;-30:1",05_Scraper_J4_v2 STEP,forward and up relative to low cutting edge midpoint
+holder_profile,"-40:-6.5;-30:-6.5;-30:5.5;-40:5.5",05_Scraper_J4_v2 STEP,64 mm width envelope includes rounded shoulders
+shaft_taper_profile,"-106:-11.9878;-38:-9.5;-38:8.5;-106:10.9878",05_Scraper_J4_v2 STEP,23 mm wide conservative extrusion
+shaft_collar_profile,"-134.084:-15.5;-106:-15.5;-106:14.5;-134.084:14.5",05_Scraper_J4_v2 STEP,30 mm wide conservative extrusion excluding J4 housing
+part_xy,"47.55;113.93",user CAD measurements,rectangular Benchy footprint

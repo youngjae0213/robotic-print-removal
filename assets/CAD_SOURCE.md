@@ -1,0 +1,5 @@
+# CAD image provenance and display alignment
+
+- `cad_bed_registered.png` uses the user-provided SolidWorks assembly view from `image(20261205-230222).webp`. It is a grayscale, perspective-rectified crop of the photographed build-plate region, with reduced contrast for legibility. Original corner landmarks (x, y) mapped to output top-left, top-right, bottom-right, bottom-left: (675,489), (693,24), (1159,27), (1139,523) in the original image. The resulting image is shown in the configured bed extent. World +X points toward the outlet, and world +Y is CAD −Z in that top view.
+- `cad_assembly_reference.jpg` is a crop of the user-provided assembly image `image(20261205-222424).webp`. It is an orientation reference, not at the same scale as the numerical map.
+- The plate is partly occluded in the screenshot. Its outline and the approximate image registration are visual context. The configured rectangular bed, CSV locations, and MATLAB trajectory determine every plotted coordinate and check. The visible part/nozzle positions and photo perspective were not used to infer an actual contact or collision. The underlying CAD assembly is not included.

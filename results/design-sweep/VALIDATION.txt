@@ -1,0 +1,8 @@
+GNU Octave 9.4.0 numerical and PNG export checks.
+Existing FK/IK/Jacobian suite passed after separating path planning from geometry-independent link evaluation.
+The 5-inch bed X bounds are [0.34009, 0.60609] m.
+Factorial trial keys are unique: 252 designs × 9 locations = 2268.
+The 10 ms recheck agrees with 40 ms pass/fail classifications at all 45 tested design-location cases.
+The representative 250/250 mm MATLAB-format run reproduced the staged 6/9 grid and center pass.
+Both MATLAB sweep plotting functions and separate representative-cycle exports were executed in Octave.
+This validates the implementation and selected sampled paths; it is not physical validation.

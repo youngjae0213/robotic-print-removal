@@ -1,0 +1,2 @@
+CAD MODEL / J1 SPACING: 5 IN / PUSH-OFF
+STEP blade, holder, and forward shaft vs parked bed. Assumed release and rear push. No outlet angle/hold, tray dynamics, wrist-housing/link/frame collisions, gravity, or hardware validation.
