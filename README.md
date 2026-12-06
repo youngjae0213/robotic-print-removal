@@ -6,6 +6,23 @@ The distance from the robot arm’s base housing to the 3D printer body is calle
 
 **Key result:** At the same −14.54° entry pitch, the 200/200 mm links pass **4 of 9** test locations at 1 in J1 spacing and **0 of 9** at 5 in. At 5 in, changing to 250/250 mm links restores coverage to **6 of 9**. Link pairs are in **J2–J3 / J3–J4** order. A location passes when the full simulated cycle passes the modeled checks.
 
+## Quick start: run the MATLAB model
+
+1. On this GitHub page, choose **Code → Download ZIP**, then extract the whole repository. Or run `git clone https://github.com/youngjae0213/robotic-print-removal.git` in a terminal.
+2. In MATLAB, set **Current Folder** to the extracted folder containing `README.md`, `matlab/`, and `assets/`.
+3. Paste these lines into the MATLAB **Command Window**:
+
+```matlab
+addpath('matlab');                                  % Make the project functions available
+c = g03_config();                                  % Load the 1 in, 200/200 mm baseline
+out = fullfile(pwd,'local-runs','baseline-1in');
+g03_run(true, out, c);                             % Run the model and open the plots
+```
+
+Expect **`stage: 4/9 sampled locations, center pass=1`**. Look in `local-runs/baseline-1in/` for the CSVs and `matlab_figures/` inside it for plots. Use `false` in place of `true` for CSVs only. No SolidWorks installation or CAD download is needed to run the MATLAB model.
+
+**Change a setting?** Load `c` again, change a field, and pass it to `g03_run`. Use `c = g03_config_layout(5)` for 5 in J1 spacing, `c.link = [0.250, 0.250]` for 250/250 mm links, or `c.pitchStages(1) = deg2rad(-17)` for a −17° entry pitch. Edit [`g03_config.m`](matlab/g03_config.m) to change the saved defaults. See the [run and parameter guide](docs/reproduce.md) for complete examples, sweep commands, and output files.
+
 ## 1. The removal cycle
 
 <img src="assets/cad_assembly_reference.jpg" alt="SolidWorks reference view of the scraper arm beside the 3D printer" width="480">
@@ -40,13 +57,19 @@ The full sweep tested **7 entry pitches × 6 upper-arm lengths × 6 forearm leng
 
 ## 5. Compare designs that all reach 6/9
 
-| Links (mm) | Entry pitch | Minimum scaled singular value | Peak contact torque / joint limit | Why compare it? |
-|---|---:|---:|---|
-| **250 / 250** | −14.54° | 0.0448 m | 55.1% | Symmetric pair, tied for the shortest total length that reaches 6/9 |
-| 300 / 200 | −14.54° | 0.0434 m | 45.4% | Lower contact torque at the same entry pitch and total length |
-| 325 / 325 | −25.00° | 0.0905 m | 70.4% | Highest minimum singular value in the sweep |
+All three designs below passed **6 of 9** locations at **5 in J1 spacing**.
 
-A larger minimum singular value means the sampled path stays farther from a loss of controllable motion in the scaled task coordinates. The reported value is the worst over passing paths only. The torque fraction uses assumed contact forces and reference joint limits. The plot also marks the overall lowest-torque 6/9 case: **300/200 mm at −14.04°**, with **45.3%** near the shaft-contact boundary.
+| Links (mm) | Entry pitch | Min. scaled singular value | Peak contact torque / limit |
+|---|---:|---:|---:|
+| **250 / 250** | −14.54° | 0.0448 m | 55.1% |
+| 300 / 200 | −14.54° | 0.0434 m | 45.4% |
+| 325 / 325 | −25.00° | 0.0905 m | 70.4% |
+
+- **250 / 250 mm** is the symmetric reference. Its 500 mm total link length is tied for the shortest that reached 6/9.
+- **300 / 200 mm** uses less of the assumed torque limit at the same pitch and total length. The plot also marks its lowest tested value, **45.3% at −14.04°**, near the shaft-contact boundary.
+- **325 / 325 mm** stays farthest from singularity in the sweep, but uses more of the assumed torque limit.
+
+The minimum singular value measures how close a passing path gets to losing motion in a task direction; larger is better. The torque percentage uses assumed contact forces and reference joint limits. Both metrics are reported over passing paths only.
 
 ![Link length, contact torque, and singularity trade-offs among the 6-of-9 designs](results/design-sweep/figures/03_length_torque_singularity_tradeoffs.png)
 
@@ -59,6 +82,6 @@ A larger minimum singular value means the sampled path stays farther from a loss
 | 1 in baseline | [All figures (PNG and SVG)](results/baseline/figures) · [Bed grid CSV](results/baseline/bed_grid.csv) · [Center trajectory CSV](results/baseline/center_stage.csv) · [Pitch statistics CSV](results/baseline/failure_by_pitch.csv) |
 | 5 in design sweep | [All figures (PNG and SVG)](results/design-sweep/figures) · [All trials CSV](results/design-sweep/trials.csv) · [Design summary CSV](results/design-sweep/design_summary.csv) · [Representative designs CSV](results/design-sweep/representative_designs.csv) |
 | 5 in, 250/250 mm | [Individual cycle figures](results/design-sweep/representative/figures) · [Bed grid CSV](results/design-sweep/representative/bed_grid.csv) · [Center trajectory CSV](results/design-sweep/representative/center_stage.csv) |
-| Source and documentation | [MATLAB source](matlab) · [Python rendering scripts](scripts) · [CAD references](assets) · [Methodology](docs/methodology.md) · [Reproduction steps](docs/reproduce.md) · [CSV field guide](docs/data-dictionary.md) |
+| Source and documentation | [MATLAB source](matlab) · [Python rendering scripts](scripts) · [CAD references](assets) · [Methodology](docs/methodology.md) · [Run and parameter guide](docs/reproduce.md) · [CSV field guide](docs/data-dictionary.md) |
 
 On GitHub, open a file and select **Download raw file** to download it individually. Use PNGs directly in slides or SVGs for vector editing. The presentation order is **mechanism → entry pitch → spacing comparison → coverage limit → design trade-off and next test**.
